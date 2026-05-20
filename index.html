@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova AI – Voice Assistant 🚀</title>
+    <meta name="description"
+        content="Nova AI Voice Assistant — WhatsApp, Instagram, Facebook, ChatGPT, Grok, Gemini, Google Lens, Files & more!" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ══════════════════════════════════════
+   NOVA AI — ALL-IN-ONE SPACE THEME
+   Cursor Particles + Space Background
+   ══════════════════════════════════════ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #020012;
+            --bg2: #0a0a2e;
+            --border: rgba(255, 255, 255, 0.06);
+            --text: #e8e8ff;
+            --text2: rgba(255, 255, 255, 0.55);
+            --purple: #a78bfa;
+            --blue: #60a5fa;
+            --pink: #f472b6;
+            --green: #34d399;
+            --cyan: #22d3ee;
+            --orange: #fb923c;
+            --red: #f87171;
+            --grad: linear-gradient(135deg, #a78bfa, #60a5fa, #22d3ee);
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+            cursor: none
+        }
+
+        /* ─── Custom Cursor ─── */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(96, 165, 250, 0.7);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.15s, height 0.15s, border-color 0.15s;
+            mix-blend-mode: screen;
+        }
+
+        .custom-cursor.click {
+            width: 14px;
+            height: 14px;
+            border-color: rgba(139, 92, 246, 1);
+            background: rgba(139, 92, 246, 0.2);
+        }
+
+        .cursor-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--blue);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.6);
+        }
+
+        /* ─── Cursor Trail Particles ─── */
+        .cursor-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            border-radius: 50%;
+            animation: cursorParticleFade 0.8s ease-out forwards;
+        }
+
+        @keyframes cursorParticleFade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1)
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0) translateY(-30px)
+            }
+        }
+
+        /* ─── Space Background ─── */
+        .space-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            background: linear-gradient(180deg, #020012 0%, #0a0a2e 30%, #1a0a3e 60%, #0a0a2e 100%)
+        }
+
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            animation: nebFloat 20s ease-in-out infinite alternate
+        }
+
+        .nebula:nth-child(1) {
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(ellipse, #7c3aed, #4f46e5 40%, transparent 70%);
+            top: -100px;
+            left: -100px
+        }
+
+        .nebula:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(ellipse, #ec4899, #8b5cf6 40%, transparent 70%);
+            bottom: -150px;
+            right: -50px;
+            animation-delay: 5s
+        }
+
+        .nebula:nth-child(3) {
+            width: 400px;
+            height: 300px;
+            background: radial-gradient(ellipse, #06b6d4, #3b82f6 40%, transparent 70%);
+            top: 40%;
+            left: 50%;
+            animation-delay: 10s
+        }
+
+        @keyframes nebFloat {
+            0% {
+                transform: translate(0, 0) scale(1)
+            }
+
+            50% {
+                transform: translate(30px, -20px) scale(1.1)
+            }
+
+            100% {
+                transform: translate(-20px, 30px) scale(1.05)
+            }
+        }
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: #fff;
+            animation: twinkle var(--dur) ease-in-out infinite alternate
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.2;
+                transform: scale(0.8)
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.2)
+            }
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), transparent);
+            border-radius: 1px;
+            opacity: 0;
+            animation: shoot var(--dur) linear infinite;
+            animation-delay: var(--delay);
+            top: var(--top);
+            left: -120px;
+            transform: rotate(-15deg)
+        }
+
+        @keyframes shoot {
+            0% {
+                left: -120px;
+                opacity: 0
+            }
+
+            5% {
+                opacity: 1
+            }
+
+            30% {
+                left: 110vw;
+                opacity: 0
+            }
+
+            100% {
+                left: 110vw;
+                opacity: 0
+            }
+        }
+
+        .cosmic-particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            width: var(--size, 2px);
+            height: var(--size, 2px);
+            background: var(--color, rgba(167, 139, 250, 0.4));
+            animation: cosmicFloat var(--dur, 8s) linear infinite;
+            animation-delay: var(--delay, 0s);
+            left: var(--left, 50%)
+        }
+
+        @keyframes cosmicFloat {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0
+            }
+
+            15% {
+                opacity: 0.8
+            }
+
+            85% {
+                opacity: 0.8
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0
+            }
+        }
+
+        /* Planet */
+        .planet-wrap {
+            position: fixed;
+            bottom: 60px;
+            right: 80px;
+            width: 90px;
+            height: 90px;
+            pointer-events: none;
+            z-index: 0;
+            animation: planetBob 8s ease-in-out infinite
+        }
+
+        .planet {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #6366f1, #312e81 50%, #1e1b4b);
+            box-shadow: inset -15px -10px 30px rgba(0, 0, 0, 0.6), 0 0 40px rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden
+        }
+
+        .planet::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 60%;
+            height: 8%;
+            background: rgba(139, 92, 246, 0.3);
+            border-radius: 50%;
+            filter: blur(4px)
+        }
+
+        .planet-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 140px;
+            height: 35px;
+            border: 2px solid rgba(167, 139, 250, 0.25);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotateX(70deg)
+        }
+
+        @keyframes planetBob {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-12px)
+            }
+        }
+
+        /* Astronaut & Rocket */
+        .astronaut {
+            position: fixed;
+            top: 15%;
+            right: 12%;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 38px;
+            animation: astFloat 12s ease-in-out infinite;
+            filter: drop-shadow(0 0 12px rgba(96, 165, 250, 0.4))
+        }
+
+        @keyframes astFloat {
+            0% {
+                transform: translate(0, 0) rotate(0)
+            }
+
+            25% {
+                transform: translate(15px, -20px) rotate(8deg)
+            }
+
+            50% {
+                transform: translate(-10px, -35px) rotate(-5deg)
+            }
+
+            75% {
+                transform: translate(20px, -15px) rotate(12deg)
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0)
+            }
+        }
+
+        .rocket {
+            position: fixed;
+            bottom: 30%;
+            left: 5%;
+            pointer-events: none;
+            z-index: 0;
+            font-size: 32px;
+            animation: rocketFly 18s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(251, 146, 60, 0.5))
+        }
+
+        @keyframes rocketFly {
+            0% {
+                transform: translate(0, 0) rotate(-45deg);
+                opacity: 0
+            }
+
+            5% {
+                opacity: 1
+            }
+
+            50% {
+                transform: translate(85vw, -60vh) rotate(-45deg);
+                opacity: 1
+            }
+
+            55% {
+                opacity: 0
+            }
+
+            100% {
+                transform: translate(85vw, -60vh) rotate(-45deg);
+                opacity: 0
+            }
+        }
+
+        /* ═══ LAYOUT ═══ */
+        .app {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            z-index: 1
+        }
+
+        /* ─── Sidebar ─── */
+        .sidebar {
+            width: 290px;
+            min-width: 290px;
+            background: rgba(5, 5, 30, 0.88);
+            border-right: 1px solid rgba(99, 102, 241, 0.12);
+            backdrop-filter: blur(40px);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 14px;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 4px
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 2px
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            margin-bottom: 20px
+        }
+
+        .sidebar-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 4px 25px rgba(96, 165, 250, 0.4);
+            animation: logoPulse 3s ease-in-out infinite
+        }
+
+        @keyframes logoPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 4px 25px rgba(96, 165, 250, 0.4)
+            }
+
+            50% {
+                box-shadow: 0 4px 35px rgba(96, 165, 250, 0.6)
+            }
+        }
+
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .sidebar-subtitle {
+            font-size: 9px;
+            color: var(--cyan);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.7
+        }
+
+        .section-label {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text2);
+            padding: 0 10px;
+            margin: 14px 0 6px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.2), transparent)
+        }
+
+        .quick-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 2px
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text2);
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden
+        }
+
+        .action-btn:hover {
+            border-color: rgba(99, 102, 241, 0.2);
+            color: var(--text);
+            transform: translateX(4px);
+            background: rgba(99, 102, 241, 0.05)
+        }
+
+        .action-btn .icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0
+        }
+
+        .action-btn .icon.wa {
+            background: rgba(37, 211, 102, 0.12);
+            color: #25d366
+        }
+
+        .action-btn .icon.insta {
+            background: linear-gradient(135deg, rgba(228, 64, 95, 0.15), rgba(131, 58, 180, 0.15));
+            color: #e4405f
+        }
+
+        .action-btn .icon.fb {
+            background: rgba(24, 119, 242, 0.12);
+            color: #1877f2
+        }
+
+        .action-btn .icon.yt {
+            background: rgba(255, 0, 0, 0.12);
+            color: #ff4444
+        }
+
+        .action-btn .icon.gpt {
+            background: rgba(16, 163, 127, 0.12);
+            color: #10a37f
+        }
+
+        .action-btn .icon.grok {
+            background: rgba(139, 92, 246, 0.12);
+            color: #8b5cf6
+        }
+
+        .action-btn .icon.gemini {
+            background: rgba(34, 211, 238, 0.12);
+            color: #22d3ee
+        }
+
+        .action-btn .icon.lens {
+            background: rgba(66, 133, 244, 0.12);
+            color: #4285f4
+        }
+
+        .action-btn .icon.wiki {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ccc
+        }
+
+        .action-btn .icon.file {
+            background: rgba(251, 191, 36, 0.12);
+            color: #fbbf24
+        }
+
+        .action-btn .icon.shut {
+            background: rgba(248, 113, 113, 0.12);
+            color: #f87171
+        }
+
+        .action-btn .label {
+            display: flex;
+            flex-direction: column
+        }
+
+        .action-btn .label small {
+            font-size: 9px;
+            color: var(--text2);
+            margin-top: 1px
+        }
+
+        /* Voice Section Upgraded */
+        .voice-section-upgraded {
+            padding: 14px 10px;
+            background: rgba(99, 102, 241, 0.04);
+            border-radius: 14px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .voice-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .voice-info {
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .voice-info.female {
+            background: linear-gradient(135deg, #f472b6, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .toggle {
+            width: 46px;
+            height: 24px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s
+        }
+
+        .toggle.active {
+            background: rgba(244, 114, 182, 0.35);
+            border-color: #f472b6
+        }
+
+        .toggle-knob {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--grad);
+            transition: transform 0.3s
+        }
+
+        .toggle.active .toggle-knob {
+            transform: translateX(22px);
+            background: linear-gradient(135deg, #f472b6, #e879a0)
+        }
+
+        /* Upgraded Voice Settings Sliders */
+        .voice-controls-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .control-row {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .control-row small {
+            font-size: 9px;
+            color: var(--text2);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .control-row select {
+            background: rgba(5, 5, 30, 0.95);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: var(--text);
+            font-size: 11px;
+            font-family: 'Inter', sans-serif;
+            padding: 4px 6px;
+            border-radius: 6px;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .control-row select:focus {
+            border-color: var(--blue);
+        }
+
+        .control-row input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.08);
+            outline: none;
+        }
+
+        .control-row input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--grad);
+            cursor: pointer;
+            box-shadow: 0 0 5px rgba(96, 165, 250, 0.5);
+            transition: transform 0.1s;
+        }
+
+        .control-row input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        /* 📊 System monitor gauges style */
+        .system-monitor {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            padding: 10px 8px;
+            background: rgba(99, 102, 241, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.08);
+            margin-bottom: 12px;
+        }
+
+        .sys-dial-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .sys-dial-wrap small {
+            font-size: 9px;
+            color: var(--text2);
+            font-weight: 600;
+        }
+
+        .sys-dial {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: conic-gradient(var(--color) calc(var(--value) * 1%), rgba(255, 255, 255, 0.05) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.02);
+            transition: background 0.3s;
+        }
+
+        .sys-dial::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            background: #05051e;
+            /* matching sidebar bg */
+            border-radius: 50%;
+        }
+
+        .dial-inner {
+            position: relative;
+            z-index: 2;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* 🌧️ Ambient sounds focus styles */
+        .ambient-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px 10px;
+            background: rgba(99, 102, 241, 0.03);
+            border-radius: 12px;
+            border: 1px solid rgba(99, 102, 241, 0.08);
+        }
+
+        .ambient-controls {
+            display: flex;
+            gap: 6px;
+            justify-content: space-between;
+        }
+
+        .amb-btn {
+            flex: 1;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.06);
+            border: 1px solid rgba(99, 102, 241, 0.12);
+            color: var(--text);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .amb-btn:hover {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(96, 165, 250, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .amb-btn.active {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.2), rgba(99, 102, 241, 0.2));
+            border-color: var(--blue);
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.2);
+        }
+
+        .visualizer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 3px;
+            height: 18px;
+            opacity: 0.2;
+            transition: opacity 0.3s;
+        }
+
+        .visualizer.active {
+            opacity: 1;
+        }
+
+        .vis-bar {
+            width: 3px;
+            height: 3px;
+            background: var(--blue);
+            border-radius: 1px;
+            transition: height 0.15s ease-in-out;
+        }
+
+        .visualizer.active .vis-bar:nth-child(1) {
+            animation: equalise 0.8s ease infinite alternate;
+        }
+
+        .visualizer.active .vis-bar:nth-child(2) {
+            animation: equalise 0.5s ease infinite alternate 0.1s;
+        }
+
+        .visualizer.active .vis-bar:nth-child(3) {
+            animation: equalise 0.9s ease infinite alternate 0.2s;
+        }
+
+        .visualizer.active .vis-bar:nth-child(4) {
+            animation: equalise 0.6s ease infinite alternate 0.15s;
+        }
+
+        .visualizer.active .vis-bar:nth-child(5) {
+            animation: equalise 0.7s ease infinite alternate 0.05s;
+        }
+
+        @keyframes equalise {
+            0% {
+                height: 3px;
+            }
+
+            100% {
+                height: 16px;
+                background: var(--purple);
+            }
+        }
+
+        /* ═══ MAIN ═══ */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            background: rgba(5, 5, 30, 0.65);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+            backdrop-filter: blur(30px)
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .header-orb {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #60a5fa, #6366f1 60%, #1e1b4b);
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.5);
+            animation: orbIdle 3s ease-in-out infinite
+        }
+
+        .header-orb.listening {
+            animation: orbActive 0.8s ease-in-out infinite;
+            box-shadow: 0 0 35px rgba(96, 165, 250, 0.7);
+            background: radial-gradient(circle at 35% 35%, #22d3ee, #3b82f6 60%, #1e3a5f)
+        }
+
+        .header-orb.speaking {
+            animation: orbActive 0.5s ease-in-out infinite;
+            box-shadow: 0 0 35px rgba(139, 92, 246, 0.7);
+            background: radial-gradient(circle at 35% 35%, #a78bfa, #7c3aed 60%, #3b0764)
+        }
+
+        @keyframes orbIdle {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.04)
+            }
+        }
+
+        @keyframes orbActive {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.12)
+            }
+        }
+
+        .header-status h2 {
+            font-size: 15px;
+            font-weight: 700;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .header-status p {
+            font-size: 11px;
+            color: var(--green);
+            font-weight: 500
+        }
+
+        .header-status p.listening-st {
+            color: var(--cyan)
+        }
+
+        .header-status p.speaking-st {
+            color: var(--purple)
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 6px
+        }
+
+        .header-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.06);
+            border: 1px solid rgba(99, 102, 241, 0.12);
+            color: var(--text2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: all 0.25s
+        }
+
+        .header-btn:hover {
+            background: rgba(99, 102, 241, 0.15);
+            color: #fff
+        }
+
+        /* Chat */
+        .chat-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            scroll-behavior: smooth
+        }
+
+        .chat-area::-webkit-scrollbar {
+            width: 5px
+        }
+
+        .chat-area::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.15);
+            border-radius: 3px
+        }
+
+        .welcome-hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            gap: 18px;
+            padding: 30px 20px;
+            text-align: center
+        }
+
+        .welcome-orb-wrap {
+            position: relative;
+            width: 120px;
+            height: 120px
+        }
+
+        .welcome-orb {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #60a5fa, #6366f1 50%, #1e1b4b);
+            box-shadow: 0 0 50px rgba(99, 102, 241, 0.5), 0 0 100px rgba(99, 102, 241, 0.2);
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            animation: orbIdle 3s ease-in-out infinite
+        }
+
+        .welcome-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(96, 165, 250, 0.2);
+            animation: ringPulse 2.5s ease-in-out infinite
+        }
+
+        .welcome-ring:nth-child(2) {
+            animation-delay: 0.8s
+        }
+
+        @keyframes ringPulse {
+            0% {
+                transform: scale(1);
+                opacity: 1
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0
+            }
+        }
+
+        .welcome-hero h1 {
+            font-size: 30px;
+            font-weight: 800;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .welcome-hero p {
+            color: var(--text2);
+            font-size: 14px;
+            max-width: 440px;
+            line-height: 1.6
+        }
+
+        .suggestion-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            justify-content: center;
+            margin-top: 10px
+        }
+
+        .chip {
+            padding: 8px 16px;
+            border-radius: 50px;
+            background: rgba(99, 102, 241, 0.06);
+            border: 1px solid rgba(99, 102, 241, 0.12);
+            color: var(--text2);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif
+        }
+
+        .chip:hover {
+            background: rgba(96, 165, 250, 0.12);
+            border-color: rgba(96, 165, 250, 0.3);
+            color: var(--blue);
+            transform: translateY(-2px)
+        }
+
+        /* Bubbles */
+        .msg {
+            display: flex;
+            gap: 10px;
+            max-width: 75%;
+            animation: fadeUp 0.3s ease
+        }
+
+        .msg.user {
+            align-self: flex-end;
+            flex-direction: row-reverse
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .msg-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px
+        }
+
+        .msg.nova .msg-avatar {
+            background: var(--grad);
+            color: #fff;
+            font-weight: 800
+        }
+
+        .msg.user .msg-avatar {
+            background: rgba(99, 102, 241, 0.12);
+            color: var(--text2)
+        }
+
+        .msg-bubble {
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 13px;
+            line-height: 1.6
+        }
+
+        .msg.nova .msg-bubble {
+            background: rgba(99, 102, 241, 0.06);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-top-left-radius: 4px
+        }
+
+        .msg.user .msg-bubble {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.18), rgba(99, 102, 241, 0.12));
+            border: 1px solid rgba(96, 165, 250, 0.18);
+            border-top-right-radius: 4px
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            padding: 12px 16px
+        }
+
+        .typing-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--blue);
+            opacity: 0.4;
+            animation: typBounce 1.2s ease-in-out infinite
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s
+        }
+
+        @keyframes typBounce {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.4
+            }
+
+            30% {
+                transform: translateY(-8px);
+                opacity: 1
+            }
+        }
+
+        /* Input */
+        .input-area {
+            padding: 12px 24px 16px;
+            background: rgba(5, 5, 30, 0.65);
+            border-top: 1px solid rgba(99, 102, 241, 0.08);
+            backdrop-filter: blur(30px)
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.04);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 16px;
+            padding: 5px 8px 5px 18px;
+            transition: all 0.3s
+        }
+
+        .input-row:focus-within {
+            border-color: rgba(96, 165, 250, 0.4);
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.08)
+        }
+
+        .input-row input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            padding: 8px 0
+        }
+
+        .input-row input::placeholder {
+            color: var(--text2)
+        }
+
+        .input-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 16px;
+            flex-shrink: 0
+        }
+
+        .mic-btn {
+            background: rgba(96, 165, 250, 0.12);
+            color: var(--blue)
+        }
+
+        .mic-btn:hover {
+            background: rgba(96, 165, 250, 0.22)
+        }
+
+        .mic-btn.recording {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: #fff;
+            animation: micP 1s infinite
+        }
+
+        @keyframes micP {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.08)
+            }
+        }
+
+        .send-btn {
+            background: var(--grad);
+            color: #fff
+        }
+
+        .send-btn:hover {
+            transform: scale(1.06);
+            box-shadow: 0 4px 20px rgba(96, 165, 250, 0.35)
+        }
+
+        .input-hint {
+            text-align: center;
+            font-size: 10px;
+            color: var(--text2);
+            margin-top: 6px;
+            opacity: 0.5
+        }
+
+        /* ══ COMMAND CENTER (DASHBOARD) ══ */
+        .cmd-center {
+            position: fixed;
+            bottom: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1000px;
+            height: 70vh;
+            background: rgba(10, 10, 40, 0.85);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            transition: bottom 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .cmd-center.open {
+            bottom: 0;
+        }
+
+        .cmd-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .cmd-header h2 {
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cmd-close {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: var(--text2);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cmd-close:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .cmd-content {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .cmd-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .cmd-content::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 3px;
+        }
+
+        .widget {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .widget::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        }
+
+        .widget h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--cyan);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        /* Weather Widget */
+        .weather-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .weather-icon {
+            font-size: 42px;
+            filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.5));
+        }
+
+        .weather-details h4 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .weather-details p {
+            font-size: 13px;
+            color: var(--text2);
+        }
+
+        /* News Widget */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .news-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .news-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .news-text {
+            flex: 1;
+        }
+
+        .news-text a {
+            color: var(--text);
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 600;
+            line-height: 1.4;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.2s;
+        }
+
+        .news-text a:hover {
+            color: var(--blue);
+        }
+
+        .news-text small {
+            color: var(--text2);
+            font-size: 10px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        /* Hardware Widget */
+        .hw-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .hw-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hw-icon {
+            font-size: 20px;
+            color: var(--purple);
+        }
+
+        .hw-info p {
+            font-size: 10px;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .hw-info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* Music Player Widget */
+        .music-player {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .music-art {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #f472b6, #8b5cf6);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            animation: rotateArt 10s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .music-art.playing {
+            animation-play-state: running;
+        }
+
+        @keyframes rotateArt {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .m-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .m-btn.play-btn {
+            width: 48px;
+            height: 48px;
+            background: var(--grad);
+            font-size: 18px;
+        }
+
+        .m-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .music-info h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .music-info p {
+            font-size: 11px;
+            color: var(--text2);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            animation: fadeIn 0.25s
+        }
+
+        .modal-box {
+            background: rgba(10, 10, 40, 0.95);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 18px;
+            padding: 28px 32px;
+            text-align: center;
+            max-width: 360px;
+            width: 90%
+        }
+
+        .modal-box h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--red)
+        }
+
+        .modal-box p {
+            font-size: 13px;
+            color: var(--text2);
+            margin-bottom: 20px
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center
+        }
+
+        .modal-actions button {
+            padding: 9px 22px;
+            border-radius: 10px;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s
+        }
+
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text2);
+            border: 1px solid rgba(255, 255, 255, 0.1)
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #fff
+        }
+
+        .btn-confirm:hover {
+            transform: scale(1.02)
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        /* Sidebar toggle */
+        .sidebar-toggle {
+            display: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.06);
+            border: 1px solid rgba(99, 102, 241, 0.12);
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px;
+            align-items: center;
+            justify-content: center
+        }
+
+        .sidebar-overlay {
+            display: none
+        }
+
+        @media(max-width:768px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                z-index: 100;
+                transform: translateX(-100%)
+            }
+
+            .sidebar.open {
+                transform: translateX(0)
+            }
+
+            .sidebar-toggle {
+                display: flex
+            }
+
+            .sidebar-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 99;
+                display: none;
+                backdrop-filter: blur(4px)
+            }
+
+            .sidebar-overlay.show {
+                display: block
+            }
+
+            .msg {
+                max-width: 90%
+            }
+
+            .astronaut,
+            .rocket {
+                display: none
+            }
+
+            .planet-wrap {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px
+            }
+
+            body {
+                cursor: auto
+            }
+
+            .custom-cursor,
+            .cursor-dot {
+                display: none
+            }
+
+            .cmd-center {
+                width: 100%;
+                height: 85vh;
+                border-radius: 20px 20px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <!-- 🌌 Space BG -->
+    <div class="space-bg" id="spaceBg">
+        <div class="nebula"></div>
+        <div class="nebula"></div>
+        <div class="nebula"></div>
+    </div>
+    <div class="astronaut">🧑‍🚀</div>
+    <div class="rocket">🚀</div>
+    <div class="planet-wrap">
+        <div class="planet"></div>
+        <div class="planet-ring"></div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">N</div>
+                <div>
+                    <div class="sidebar-title">NOVA</div>
+                    <div class="sidebar-subtitle">AI Space Assistant</div>
+                </div>
+            </div>
+
+            <!-- SYSTEM Monitor DASHBOARD -->
+            <div class="section-label">System Cockpit</div>
+            <div class="system-monitor">
+                <div class="sys-dial-wrap">
+                    <div class="sys-dial" id="cpuDial" style="--value: 0; --color: var(--blue);">
+                        <div class="dial-inner"><span id="cpuVal">0%</span></div>
+                    </div>
+                    <small>CPU</small>
+                </div>
+                <div class="sys-dial-wrap">
+                    <div class="sys-dial" id="ramDial" style="--value: 0; --color: var(--purple);">
+                        <div class="dial-inner"><span id="ramVal">0%</span></div>
+                    </div>
+                    <small>RAM</small>
+                </div>
+                <div class="sys-dial-wrap">
+                    <div class="sys-dial" id="diskDial" style="--value: 0; --color: var(--cyan);">
+                        <div class="dial-inner"><span id="diskVal">0%</span></div>
+                    </div>
+                    <small>Disk</small>
+                </div>
+                <div class="sys-dial-wrap">
+                    <div class="sys-dial" id="batDial" style="--value: 0; --color: var(--green);">
+                        <div class="dial-inner"><span id="batVal">--</span></div>
+                    </div>
+                    <small>Battery</small>
+                </div>
+            </div>
+
+            <div class="section-label">Social Apps</div>
+            <div class="quick-actions">
+                <a href="https://web.whatsapp.com" target="_blank" class="action-btn">
+                    <div class="icon wa">💬</div>
+                    <div class="label">WhatsApp<small>Messages</small></div>
+                </a>
+                <a href="https://www.instagram.com" target="_blank" class="action-btn">
+                    <div class="icon insta">📸</div>
+                    <div class="label">Instagram<small>Photos & Reels</small></div>
+                </a>
+                <a href="https://www.facebook.com" target="_blank" class="action-btn">
+                    <div class="icon fb">👥</div>
+                    <div class="label">Facebook<small>Social</small></div>
+                </a>
+                <a href="https://www.youtube.com" target="_blank" class="action-btn">
+                    <div class="icon yt">▶</div>
+                    <div class="label">YouTube<small>Videos</small></div>
+                </a>
+            </div>
+
+            <div class="section-label" style="margin-top:14px">AI Tools</div>
+            <div class="quick-actions">
+                <a href="https://chat.openai.com" target="_blank" class="action-btn">
+                    <div class="icon gpt">✦</div>
+                    <div class="label">ChatGPT<small>OpenAI</small></div>
+                </a>
+                <a href="https://grok.com" target="_blank" class="action-btn">
+                    <div class="icon grok">🤖</div>
+                    <div class="label">Grok<small>xAI</small></div>
+                </a>
+                <a href="https://gemini.google.com" target="_blank" class="action-btn">
+                    <div class="icon gemini">💎</div>
+                    <div class="label">Gemini<small>Google AI</small></div>
+                </a>
+                <a href="https://lens.google.com" target="_blank" class="action-btn">
+                    <div class="icon lens">🔍</div>
+                    <div class="label">Google Lens<small>Visual search</small></div>
+                </a>
+            </div>
+
+            <div class="section-label" style="margin-top:14px">Features</div>
+            <div class="quick-actions">
+                <button class="action-btn" onclick="sendMessage('Open files')">
+                    <div class="icon file">📁</div>
+                    <div class="label">Open Files<small>File picker</small></div>
+                </button>
+                <button class="action-btn" onclick="searchWikipedia()">
+                    <div class="icon wiki">📚</div>
+                    <div class="label">Wikipedia<small>Search</small></div>
+                </button>
+                <button class="action-btn" onclick="sendMessage('Latest News')">
+                    <div class="icon" style="background:rgba(251,146,60,0.12);color:var(--orange)">📰</div>
+                    <div class="label">Latest News<small>Tech headlines</small></div>
+                </button>
+                <button class="action-btn" onclick="sendMessage('Latest World News')">
+                    <div class="icon" style="background:rgba(96,165,250,0.12);color:var(--blue)">🌍</div>
+                    <div class="label">World News<small>Global headlines</small></div>
+                </button>
+                <button class="action-btn" onclick="clearChat()">
+                    <div class="icon" style="background:rgba(251,146,60,0.12);color:#fb923c">🗑</div>
+                    <div class="label">Clear Chat<small>Fresh start</small></div>
+                </button>
+                <button class="action-btn" onclick="sendMessage('Shutdown PC')">
+                    <div class="icon shut">⚡</div>
+                    <div class="label">Shutdown<small>Power off</small></div>
+                </button>
+            </div>
+
+            <!-- AMBIENT FOCUS AUDIO -->
+            <div class="section-label" style="margin-top:14px">Ambient Focus Sounds</div>
+            <div class="ambient-panel">
+                <div class="ambient-controls">
+                    <button class="amb-btn" id="ambRain" onclick="toggleAmbient('rain')"
+                        title="Cosmic Rain">🌧️ Rain</button>
+                    <button class="amb-btn" id="ambDrone" onclick="toggleAmbient('drone')"
+                        title="Space Drone">🌌 Space</button>
+                    <button class="amb-btn" id="ambStop" onclick="toggleAmbient('stop')" title="Stop Sounds"
+                        style="background:rgba(248,113,113,0.1);color:var(--red);">⏹️ Stop</button>
+                </div>
+                <!-- Neon Equalizer Visualizer -->
+                <div class="visualizer" id="audioVisualizer">
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar"></div>
+                    <div class="vis-bar"></div>
+                </div>
+            </div>
+
+            <!-- UPGRADED VOICE SETTINGS -->
+            <div class="voice-section-upgraded" style="margin-top:14px;">
+                <div class="section-label" style="margin: 0 0 10px;">Voice Cockpit</div>
+                <div class="voice-row" style="margin-bottom: 8px;">
+                    <span class="voice-info" id="voiceLabel" style="font-size:11px;font-weight:700;">♂ Nova Male</span>
+                    <div class="toggle" id="voiceToggle" onclick="switchVoice()">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+                <div class="voice-controls-panel">
+                    <div class="control-row">
+                        <small>Voice:</small>
+                        <select id="voiceSelect" onchange="changeVoiceSelected()"></select>
+                    </div>
+                    <div class="control-row">
+                        <small>Speed (<span id="rateLabel">1.0</span>x):</small>
+                        <input type="range" id="voiceRate" min="0.5" max="2.0" step="0.1" value="1.0"
+                            oninput="updateSpeechSettings()">
+                    </div>
+                    <div class="control-row">
+                        <small>Pitch (<span id="pitchLabel">1.0</span>x):</small>
+                        <input type="range" id="voicePitch" min="0.5" max="2.0" step="0.1" value="1.0"
+                            oninput="updateSpeechSettings()">
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+            <div class="header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                    <div class="header-orb" id="headerOrb"></div>
+                    <div class="header-status">
+                        <h2>Nova AI</h2>
+                        <p id="statusText">● Online</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" onclick="clearChat()" title="Clear">🗑</button>
+                    <button class="header-btn" onclick="toggleListen()" title="Voice" id="headerMicBtn">🎙</button>
+                </div>
+            </div>
+
+            <div class="chat-area" id="chatArea">
+                <div class="welcome-hero" id="welcomeHero">
+                    <div class="welcome-orb-wrap">
+                        <div class="welcome-ring"></div>
+                        <div class="welcome-ring"></div>
+                        <div class="welcome-orb"></div>
+                    </div>
+                    <h1>Hello! I'm Nova 🚀</h1>
+                    <p>Say any command — Open WhatsApp, Instagram, Facebook, ChatGPT, Grok, Gemini, Google Lens & more!
+                    </p>
+                    <div class="suggestion-chips">
+                        <button class="chip" onclick="sendMessage('Hello Nova!')">👋 Hello</button>
+                        <button class="chip" onclick="sendMessage('Open WhatsApp')">💬 WhatsApp</button>
+                        <button class="chip" onclick="sendMessage('Open Instagram')">📸 Instagram</button>
+                        <button class="chip" onclick="sendMessage('Open Facebook')">👥 Facebook</button>
+                        <button class="chip" onclick="sendMessage('Open ChatGPT')">✦ ChatGPT</button>
+                        <button class="chip" onclick="sendMessage('Open Grok')">🤖 Grok</button>
+                        <button class="chip" onclick="sendMessage('Open Gemini')">💎 Gemini</button>
+                        <button class="chip" onclick="sendMessage('Open Google Lens')">🔍 Lens</button>
+                        <button class="chip" onclick="sendMessage('Latest News')">📰 Tech News</button>
+                        <button class="chip" onclick="sendMessage('Latest World News')">🌍 World News</button>
+                        <button class="chip" onclick="sendMessage('What can you do?')">🚀 Commands</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-row">
+                    <input type="text" id="chatInput" placeholder="Say: Open WhatsApp, Open Grok, Open Gemini..."
+                        onkeydown="if(event.key==='Enter')sendFromInput()" autocomplete="off" />
+                    <button class="input-btn mic-btn" id="micBtn" onclick="toggleListen()" title="Voice">🎙</button>
+                    <button class="input-btn send-btn" id="sendBtn" onclick="sendFromInput()" title="Send">➤</button>
+                </div>
+                <div class="input-hint">🎙 "Open Instagram" · "Open Grok" · "Open Gemini" · "Open Files" · "Shutdown PC"
+                </div>
+            </div>
+        </main>
+
+        <!-- Command Center Dashboard -->
+        <div class="cmd-center" id="cmdCenter">
+            <div class="cmd-header">
+                <h2><span>🌌</span> Command Center</h2>
+                <button class="cmd-close" onclick="closeCommandCenter()">✕</button>
+            </div>
+            <div class="cmd-content">
+
+                <!-- Weather -->
+                <div class="widget">
+                    <h3 style="color:var(--cyan)">🌤 Weather Forecast</h3>
+                    <div class="weather-info" id="cmdWeather">
+                        <div class="weather-icon">🌍</div>
+                        <div class="weather-details">
+                            <h4 id="cmdWTemp">--°</h4>
+                            <p id="cmdWDesc">Loading weather...</p>
+                            <p style="font-size:10px; margin-top:4px;" id="cmdWCity">Say "Weather in London"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Music Player -->
+                <div class="widget">
+                    <h3 style="color:var(--pink)">🎵 Trending Hits</h3>
+                    <div class="music-player">
+                        <div class="music-art" id="musicArt">🎧</div>
+                        <div class="music-info">
+                            <h4>Latest Top 40 Songs</h4>
+                            <p>Live Global Stream</p>
+                        </div>
+                        <div class="music-controls">
+                            <button class="m-btn"
+                                onclick="document.getElementById('bgAudio').volume = Math.max(0, document.getElementById('bgAudio').volume - 0.1)">🔉</button>
+                            <button class="m-btn play-btn" id="musicPlayBtn" onclick="toggleMusicPlayer()">▶</button>
+                            <button class="m-btn"
+                                onclick="document.getElementById('bgAudio').volume = Math.min(1, document.getElementById('bgAudio').volume + 0.1)">🔊</button>
+                        </div>
+                        <audio id="bgAudio" loop preload="none">
+                            <source src="https://streams.ilovemusic.de/iloveradio1.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                </div>
+
+                <!-- Hardware Info -->
+                <div class="widget">
+                    <h3 style="color:var(--purple)">⚙️ Hardware Specs</h3>
+                    <div class="hw-grid">
+                        <div class="hw-item">
+                            <div class="hw-icon">🖥️</div>
+                            <div class="hw-info">
+                                <p>Operating System</p>
+                                <h4 id="cmdOsInfo">Loading...</h4>
+                            </div>
+                        </div>
+                        <div class="hw-item">
+                            <div class="hw-icon">🧠</div>
+                            <div class="hw-info">
+                                <p>Processor (CPU)</p>
+                                <h4 id="cmdCpuInfo">Loading...</h4>
+                            </div>
+                        </div>
+                        <div class="hw-item">
+                            <div class="hw-icon">🎮</div>
+                            <div class="hw-info">
+                                <p>Graphics (GPU)</p>
+                                <h4 id="cmdGpuInfo">Loading...</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live News -->
+                <div class="widget" style="grid-column: 1 / -1;">
+                    <h3 style="color:var(--orange)">📰 Nova News Terminal</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; width: 100%;">
+                        <div>
+                            <h4 style="font-size: 13px; color: var(--blue); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">🌍 Latest World News</h4>
+                            <div class="news-list" id="cmdWorldNewsList">
+                                <p style="font-size:12px;color:var(--text2);">Fetching latest world headlines...</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="font-size: 13px; color: var(--cyan); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">💻 Global Tech News</h4>
+                            <div class="news-list" id="cmdTechNewsList">
+                                <p style="font-size:12px;color:var(--text2);">Fetching latest tech headlines...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // ─── CURSOR PARTICLE SYSTEM ───
+        const cursor = document.getElementById('customCursor');
+        const dot = document.getElementById('cursorDot');
+        let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+        let particleCount = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            dot.style.left = mouseX + 'px';
+            dot.style.top = mouseY + 'px';
+
+            // Spawn cursor trail particle
+            particleCount++;
+            if (particleCount % 3 === 0) {
+                spawnCursorParticle(mouseX, mouseY);
+            }
+        });
+
+        // Smooth cursor follow
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Click effect
+        document.addEventListener('mousedown', () => {
+            cursor.classList.add('click');
+            for (let i = 0; i < 8; i++) spawnClickParticle(mouseX, mouseY);
+        });
+        document.addEventListener('mouseup', () => cursor.classList.remove('click'));
+
+        // Cursor trail particle
+        function spawnCursorParticle(x, y) {
+            const p = document.createElement('div');
+            p.className = 'cursor-particle';
+            const size = 3 + Math.random() * 5;
+            const colors = ['#60a5fa', '#a78bfa', '#22d3ee', '#f472b6', '#34d399'];
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = x + 'px';
+            p.style.top = y + 'px';
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.boxShadow = `0 0 ${size + 2}px ${p.style.background}`;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 800);
+        }
+
+        // Click burst particles
+        function spawnClickParticle(x, y) {
+            const p = document.createElement('div');
+            p.className = 'cursor-particle';
+            const size = 4 + Math.random() * 6;
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 20 + Math.random() * 30;
+            const tx = x + Math.cos(angle) * dist;
+            const ty = y + Math.sin(angle) * dist;
+            const colors = ['#60a5fa', '#a78bfa', '#22d3ee', '#f472b6', '#fbbf24'];
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = x + 'px';
+            p.style.top = y + 'px';
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.boxShadow = `0 0 ${size + 4}px ${p.style.background}`;
+            p.style.animation = 'none';
+            p.style.transition = 'all 0.5s ease-out';
+            document.body.appendChild(p);
+            requestAnimationFrame(() => {
+                p.style.left = tx + 'px';
+                p.style.top = ty + 'px';
+                p.style.opacity = '0';
+                p.style.transform = 'translate(-50%,-50%) scale(0)';
+            });
+            setTimeout(() => p.remove(), 600);
+        }
+    </script>
+</body>
+
+</html>
